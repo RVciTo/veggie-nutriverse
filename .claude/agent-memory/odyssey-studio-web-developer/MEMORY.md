@@ -1,0 +1,1 @@
+- [Nutriverse deploys by CLI](project_nutriverse_deploy.md): no Git link, merge never deploys; check new text is validated before prod
