@@ -2,7 +2,7 @@
 
 import Script from "next/script";
 import { useEffect, useState } from "react";
-import { GA_ID, getStoredConsent, setConsent, type ConsentChoice } from "@/lib/analytics";
+import { GA_ID, restoreConsent, setConsent, type ConsentChoice } from "@/lib/analytics";
 
 /**
  * Consent Mode v2 banner: analytics storage defaults to denied. GA's own
@@ -14,7 +14,7 @@ export function ConsentBanner() {
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
-    setChoice(getStoredConsent());
+    setChoice(restoreConsent());
     setReady(true);
   }, []);
 
