@@ -531,9 +531,9 @@ export default function HomePage() {
             transition={{ duration: 0.8 }}
           >
             <div className="text-center">
-              <h1 className="font-display text-4xl font-black tracking-tight text-gradient">
+              <p className="font-display text-4xl font-black tracking-tight text-gradient">
                 NUTRIVERSE
-              </h1>
+              </p>
               <p className="mt-3 animate-pulse font-mono text-xs text-slate-600">
                 Loading nutrition data...
               </p>
