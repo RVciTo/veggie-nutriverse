@@ -14,12 +14,14 @@ export type ConsentChoice = "granted" | "denied";
 
 type GtagParams = Record<string, string | number | boolean | undefined>;
 
-function gtag(...args: [string, ...unknown[]]) {
+// gtag.js obeys a queued command only as an `arguments` object: a plain Array is ignored (#76).
+function gtag(..._args: [string, ...unknown[]]) {
   if (typeof window === "undefined") return;
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const w = window as any;
   w.dataLayer = w.dataLayer || [];
-  w.dataLayer.push(args);
+  // eslint-disable-next-line prefer-rest-params
+  w.dataLayer.push(arguments);
 }
 
 /** Sets every Consent Mode v2 signal to denied. Call before any gtag config. */
@@ -44,6 +46,16 @@ export function getStoredConsent(): ConsentChoice | null {
 export function setConsent(choice: ConsentChoice) {
   if (typeof window !== "undefined") window.localStorage.setItem(CONSENT_KEY, choice);
   gtag("consent", "update", { analytics_storage: choice });
+}
+
+/**
+ * Replays the stored choice on a new page load: consent starts denied each time, so a returning
+ * visitor who accepted needs the update queued again before GA's script loads.
+ */
+export function restoreConsent(): ConsentChoice | null {
+  const choice = getStoredConsent();
+  if (choice === "granted") setConsent(choice);
+  return choice;
 }
 
 /** Manually send a page_view (used by the route-change listener). */
