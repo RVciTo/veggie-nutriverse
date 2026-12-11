@@ -24,6 +24,8 @@ const jsonLd = {
   applicationCategory: "HealthApplication",
   operatingSystem: "Any",
   inLanguage: "en",
+  // Day the page content last changed: move it only when the content does.
+  dateModified: "2026-12-04",
   offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" },
 };
 
