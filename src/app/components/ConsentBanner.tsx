@@ -45,8 +45,8 @@ export function ConsentBanner() {
       {ready && choice === null && (
         <div className="glass pointer-events-auto fixed inset-x-4 bottom-4 z-50 max-w-md rounded-2xl p-4 md:inset-x-auto md:right-6">
           <p className="text-xs text-slate-300">
-            We use cookie-free audience measurement to see how Nutriverse is used. No data leaves
-            this site unless you accept.
+            We use Google Analytics cookies to see how Nutriverse is used. Nothing is sent to Google
+            unless you accept.
           </p>
           <div className="mt-3 flex gap-2">
             <button
