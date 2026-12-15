@@ -33,3 +33,17 @@ test("a stored Accept is sent again on the next page load, anything else stays d
     if (updates) assert.equal(queued[0][2].analytics_storage, "granted");
   }
 });
+
+// veggie-nutriverse#79: the banner promised "cookie-free" measurement while Accept grants
+// analytics_storage and GA4 sets _ga cookies. The words a visitor accepts must match what Accept does.
+test("the banner says Accept sets analytics cookies, never that measurement is cookie-free", async () => {
+  const { readFile } = await import("node:fs/promises");
+  globalThis.window = { localStorage: { getItem: () => null, setItem: () => {} } };
+  setConsent("granted");
+  assert.equal(window.dataLayer.at(-1)[2].analytics_storage, "granted");
+
+  const source = await readFile(new URL("../src/app/components/ConsentBanner.tsx", import.meta.url), "utf8");
+  const banner = source.slice(source.indexOf("<p"), source.indexOf("</p>")).replace(/\s+/g, " ");
+  assert.match(banner, /cookies?/i, "the banner must name the cookies Accept sets");
+  assert.doesNotMatch(banner, /cookie-?free|cookieless|no cookies?/i, `banner contradicts Accept: ${banner}`);
+});
