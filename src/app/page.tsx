@@ -5,6 +5,7 @@ import dynamic from "next/dynamic";
 import { motion, AnimatePresence } from "framer-motion";
 import type { FoodItem } from "./components/food-data";
 import { GROUP_COLORS } from "./components/food-data";
+import { getStoredConsent, trackEvent } from "@/lib/analytics";
 
 const NutriScene = dynamic(() => import("./components/Scene"), { ssr: false });
 
@@ -277,9 +278,17 @@ export default function HomePage() {
     }).length;
   }, [data, visibleGroups, dietFilter]);
 
-  const handleSelect = useCallback((food: FoodItem | null) => {
-    setSelected((prev) => (prev?.id === food?.id ? null : food));
-  }, []);
+  const handleSelect = useCallback(
+    (food: FoodItem | null) => {
+      const opening = food !== null && selected?.id !== food.id;
+      setSelected(opening ? food : null);
+      // The one custom event: which food a visitor opens (#76). Only after Accept.
+      if (opening && getStoredConsent() === "granted") {
+        trackEvent("select_food", { food_item: food.food_item, food_group: food.food_group });
+      }
+    },
+    [selected],
+  );
 
   // Shared filter content (used in both desktop sidebar and mobile drawer)
   const filterContent = (
