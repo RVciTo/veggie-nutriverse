@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Syne, Space_Mono } from "next/font/google";
 import Script from "next/script";
 import { ConsentBanner } from "./components/ConsentBanner";
+import { SiteViewBeacon } from "./components/SiteViewBeacon";
 import "./globals.css";
 import foods from "../../public/data.json";
 
@@ -91,6 +92,7 @@ export default function RootLayout({
           </ul>
         </section>
         <ConsentBanner />
+        <SiteViewBeacon />
       </body>
       {/* Consent Mode v2 default: every signal denied until the visitor accepts. */}
       <Script id="consent-default" strategy="beforeInteractive">
