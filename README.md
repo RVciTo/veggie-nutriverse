@@ -97,7 +97,7 @@ public/
 
 ## Deploy
 
-Hosted on Vercel. Push to `master` or run:
+Hosted on Vercel, with no Git connection: a merge deploys nothing. After a merge, from a clean `master`, run:
 
 ```bash
 npx vercel --prod
