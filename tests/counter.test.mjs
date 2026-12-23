@@ -20,3 +20,11 @@ test("sends one view with no cookie and no identifier", () => {
   assert.match(sent[0][0], /\/c$/);
   assert.deepEqual(JSON.parse(sent[0][1]), { site: "nutriverse", lang: "en", page: "home", action: "view" });
 });
+
+test("an automated browser sends nothing", () => {
+  const sent = [];
+  globalThis.window = {};
+  Object.defineProperty(globalThis, "navigator", { value: { webdriver: true, sendBeacon: (u, b) => sent.push([u, b]) }, configurable: true });
+  sendSiteView({ site: "nutriverse", lang: "en", page: "home" });
+  assert.equal(sent.length, 0);
+});

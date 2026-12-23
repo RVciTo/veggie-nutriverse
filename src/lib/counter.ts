@@ -33,6 +33,7 @@ export function pageKeyFromPath(pathname: string): { lang: string; page: string 
 export function sendSiteView(payload: SiteViewPayload): void {
   if (!COUNTER_URL) return;
   if (typeof window === "undefined" || typeof navigator.sendBeacon !== "function") return;
+  if (navigator.webdriver) return;
   try {
     navigator.sendBeacon(`${COUNTER_URL}/c`, JSON.stringify({ ...payload, action: "view" }));
   } catch {
