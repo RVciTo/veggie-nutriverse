@@ -9,7 +9,8 @@ export function SiteViewBeacon() {
   const pathname = usePathname();
 
   useEffect(() => {
-    if (!pathname) return;
+    // The site is one page: any other address is the 404, which is not a visit.
+    if (pathname !== "/") return;
     const { lang, page } = pageKeyFromPath(pathname);
     sendSiteView({ site: SITE_KEY, lang, page });
   }, [pathname]);
